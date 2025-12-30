@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Year Surprise 💛</title>
+<style>
+body { 
+  margin: 0; 
+  font-family: Arial, sans-serif; 
+  background: #111; 
+  color: #fff; 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  min-height: 100vh; 
+  overflow: hidden;
+  text-align: center; 
+}
+.container { max-width: 400px; padding: 20px; }
+button { 
+  margin-top: 15px; 
+  padding: 10px 20px; 
+  border: none; 
+  border-radius: 10px; 
+  background: gold; 
+  color: #111; 
+  font-weight: bold; 
+  cursor: pointer; 
+  box-shadow: 0 0 10px gold; 
+  animation: glow 1.5s infinite alternate;
+}
+@keyframes glow {
+  from { box-shadow: 0 0 5px gold; }
+  to { box-shadow: 0 0 20px gold; }
+}
+.ticket, .doll-container, .letter { 
+  background: #222; 
+  border-radius: 15px; 
+  padding: 20px; 
+  margin: 20px 0; 
+}
+.hidden { display: none; }
+
+/* Doll + Heart */
+.doll-container { position: relative; }
+.heart {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 30px;
+  opacity: 0;
+  animation: heartAnim 1s forwards;
+}
+@keyframes heartAnim {
+  0% { top: 0px; opacity: 0; }
+  50% { top: -40px; opacity: 1; }
+  100% { top: -60px; opacity: 0; }
+}
+
+/* Floating hearts */
+.floating-heart {
+  position: absolute;
+  font-size: 20px;
+  animation: float 4s linear forwards;
+  opacity: 0.8;
+}
+@keyframes float {
+  0% { transform: translateY(0) scale(0.5); opacity: 1; }
+  100% { transform: translateY(-200px) scale(1); opacity: 0; }
+}
+
+/* Confetti sparkle */
+.confetti {
+  position: absolute;
+  width: 5px; height: 5px;
+  background: yellow;
+  border-radius: 50%;
+  animation: sparkle 1s infinite;
+}
+@keyframes sparkle {
+  0% {opacity:0; transform:translateY(0) scale(0.5);}
+  50% {opacity:1; transform:translateY(-20px) scale(1);}
+  100% {opacity:0; transform:translateY(-40px) scale(0.5);}
+}
+
+/* Sparkle effect on final line */
+@keyframes textGlow {
+  0% {color: #fff;}
+  50% {color: gold;}
+  100% {color: #fff;}
+}
+.final-line { animation: textGlow 2s infinite alternate; font-weight:bold; font-size:18px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Surprise Title + Golden Ticket -->
+  <div class="ticket" id="ticket">
+    <h1>🎉 Surprise for You 💛</h1>
+    <h2>🎫 Your Golden Ticket</h2>
+    <p>Tap to claim unlimited love 💛</p>
+    <button onclick="showDoll()">Claim Ticket</button>
+  </div>
+
+  <!-- Doll Animation -->
+  <div class="doll-container hidden" id="doll">
+    <img src="https://i.postimg.cc/XYZ123/doll.png" alt="Doll giving heart" style="width:150px;">
+    <div class="heart" id="heart">❤️</div>
+  </div>
+
+  <!-- Letter -->
+  <div class="letter hidden" id="letter">
+    <h2>💌 Happy New Year!</h2>
+    <p>My Soul,</p>
+    <p>Every moment with you this year was special.</p>
+    <p>May the new year bring you endless love and joy 💛</p>
+    <p>Always yours 💛</p>
+    <p class="final-line">You are my entire cosmos ✨❤️</p>
+  </div>
+
+</div>
+
+<script>
+function showDoll() {
+  document.getElementById("ticket").classList.add("hidden");
+  const dollDiv = document.getElementById("doll");
+  dollDiv.classList.remove("hidden");
+
+  // Heart animation
+  const heart = document.getElementById("heart");
+  heart.style.opacity = 1;
+
+  // Floating hearts
+  for(let i=0;i<10;i++){
+    const f = document.createElement("div");
+    f.className="floating-heart";
+    f.style.left=Math.random()*90+"%";
+    f.style.top="80%";
+    f.innerText="❤️";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),4000);
+  }
+
+  // Confetti sparkle
+  for(let i=0;i<20;i++){
+    const c = document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"%";
+    c.style.top=Math.random()*100+"%";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),1000);
+  }
+
+  setTimeout(() => {
+    dollDiv.classList.add("hidden");
+    document.getElementById("letter").classList.remove("hidden");
+  }, 1500);
+}
+</script>
+
+</body>
+  </html>
